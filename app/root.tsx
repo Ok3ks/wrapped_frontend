@@ -56,7 +56,8 @@ export default function App() {
         <Outlet />
       </main>
       <SiteFooter />
-      <ChatWidget />
+      {/* Chat is dev-only for now; Vite strips this branch from prod builds. */}
+      {import.meta.env.DEV && <ChatWidget />}
     </div>
   );
 }
