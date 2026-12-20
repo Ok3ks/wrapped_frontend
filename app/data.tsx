@@ -3,7 +3,7 @@ import type { Season } from './types';
 
 
 export async function getGameweekData(gameweek:number, year:Season) : Promise<any> {
-    const response = await fetch(`https://storage.googleapis.com/${year}/${gameweek}.json`, {
+    const response = await fetch(`/data/${year}/${gameweek}.json`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json"
@@ -20,7 +20,7 @@ export async function getGameweekData(gameweek:number, year:Season) : Promise<an
 }
 
 export async function getFixturesData(gameweek:number, year:Season) : Promise<any> {
-    const response = await fetch(`https://storage.googleapis.com/${year}/${gameweek}_fixture.json`, {
+    const response = await fetch(`/data/${year}/${gameweek}_fixture.json`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
